@@ -9,6 +9,7 @@
     },
     "description": "MCP for Unity and its Launcher, with automatic shared-server startup and recovery across Unity editors.",
     "bannerUrl": "vrclearn-banner.png",
+  "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
     "infoLink": {
         "text": "Source and documentation",
         "url": "https://github.com/VRCLearn/MCP-For-Unity-Launcher"
