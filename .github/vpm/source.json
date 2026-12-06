@@ -8,7 +8,16 @@
         "email": "vpm@vrclearn.com"
     },
     "description": "MCP for Unity and its Launcher, with automatic shared-server startup and recovery across Unity editors.",
+    "localizations": {
+        "zh-CN": {
+            "description": "收录 MCP for Unity 及其启动器，可为多个 Unity 编辑器自动启动和恢复共享服务器。"
+        },
+        "ja-JP": {
+            "description": "MCP for Unity とそのランチャーを収録しています。複数の Unity エディターで共有するサーバーを自動で起動し、停止時に復旧します。"
+        }
+    },
     "bannerUrl": "vrclearn-banner.png",
+    "bannerDarkUrl": "vrclearn-banner-dark.png",
   "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
     "infoLink": {
         "text": "Source and documentation",
