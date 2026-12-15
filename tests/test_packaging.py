@@ -44,9 +44,9 @@ class PackagingTests(unittest.TestCase):
         self.assertFalse((output / 'index.json').exists())
         self.assertFalse(result['hostedListing'])
         self.assertEqual((self.package / 'package.json').read_bytes(), original)
-        staged = json.loads((output / 'package.json').read_text())
+        staged = json.loads((output / 'package.json').read_text(encoding='utf-8'))
         self.assertEqual(staged['url'], Path(result['archive']).as_uri())
-        self.assertEqual(staged, json.loads((Path(result['userPackage']) / 'package.json').read_text()))
+        self.assertEqual(staged, json.loads((Path(result['userPackage']) / 'package.json').read_text(encoding='utf-8')))
         self.assertNotIn('sourceRevision', staged)
 
     def test_checksums_match_actual_both_archives_and_hosted_zip_hash(self):
@@ -62,11 +62,11 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(set(entries), {Path(result['archive']).name, Path(result['unitypackage']).name})
         self.assertEqual(result['sha256'], entries[Path(result['archive']).name])
         self.assertEqual(result['unitypackageSha256'], entries[Path(result['unitypackage']).name])
-        listing = json.loads((output / 'index.json').read_text())
+        listing = json.loads((output / 'index.json').read_text(encoding='utf-8'))
         version = listing['packages'][builder.PACKAGE_ID]['versions'][self.manifest['version']]
         self.assertEqual(version['zipSHA256'], result['sha256'])
         self.assertEqual(version['url'], url)
-        staged = json.loads((output / 'package.json').read_text())
+        staged = json.loads((output / 'package.json').read_text(encoding='utf-8'))
         self.assertEqual(version, dict(staged, zipSHA256=result['sha256']))
         self.assertEqual(staged['sourceRevision'], 'a1' * 20)
         self.assertEqual(staged['repository'], {
@@ -120,7 +120,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_assets_fallback_root_resolves_manifest_and_supervisor(self):
         result = builder.build(self.root / 'output')
-        manifest = json.loads((self.root / 'output/package.json').read_text())
+        manifest = json.loads((self.root / 'output/package.json').read_text(encoding='utf-8'))
         assets = builder.validate_unitypackage(Path(result['unitypackage']), manifest)
         bootstrap = PurePosixPath(builder.UNITY_ROOT + '/Editor/LauncherBootstrap.cs')
         # ResolveScript uses the directory above the discovered Editor script.
@@ -138,7 +138,7 @@ class PackagingTests(unittest.TestCase):
         first = builder.build(self.root / 'first', url)
         second = builder.build(self.root / 'second', url)
         self.assertEqual(Path(first['unitypackage']).read_bytes(), Path(second['unitypackage']).read_bytes())
-        manifest = json.loads((self.root / 'first/package.json').read_text())
+        manifest = json.loads((self.root / 'first/package.json').read_text(encoding='utf-8'))
         root = builder.validate_unitypackage(Path(first['unitypackage']), manifest)[builder.UNITY_ROOT]
         self.assertEqual(root['guid'], root_guid)
         self.assertEqual(root['asset.meta'], root_meta)
@@ -165,7 +165,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_unitypackage_validation_rejects_traversal_and_guid_mismatch(self):
         result = builder.build(self.root / 'output')
-        manifest = json.loads((self.root / 'output/package.json').read_text())
+        manifest = json.loads((self.root / 'output/package.json').read_text(encoding='utf-8'))
         original = Path(result['unitypackage'])
         for modification in ('traversal', 'guid'):
             corrupted = self.root / (modification + '.unitypackage')
