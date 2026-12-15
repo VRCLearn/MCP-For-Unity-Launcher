@@ -2,7 +2,7 @@
 
 [English](../../README.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [繁體中文](README-zh-TW.md) | **简体中文**
 
-1.0.0 修复了同步 uvx 缓存探测引起的 Unity 编辑器周期性卡顿。启动配置会缓存，文件和进程维护由单个后台任务完成；项目连接仅在首次连接或底层会话变化后验证。保留多项目共享、异常恢复，以及最后一个托管 Unity 退出后自动停止服务器的功能。请刷新 VPM 仓库，将每个参与项目的 Launcher 更新到 1.0.0，再重新打开 Unity。仍支持 MCP for Unity 10.3.x。
+1.0.0 修复了同步 uvx 缓存探测引起的 Unity 编辑器周期性卡顿。启动配置会缓存，文件和进程维护由单个后台任务完成；项目连接仅在首次连接或底层会话变化后验证。保留多项目共享、异常恢复，以及最后一个托管 Unity 退出后自动停止服务器的功能。请刷新 VPM 仓库，将每个参与项目的 Launcher 更新到 1.0.1，再重新打开 Unity。仍支持 MCP for Unity 10.3.x。
 
 这是配合 [MCP for Unity](https://github.com/VRCLearn/unity-mcp) 使用的 Unity 编辑器扩展包，可通过 VPM 或 UPM 安装，让本地 MCP 服务随 Unity 项目自动启动，并在多个编辑器之间持续运行。
 

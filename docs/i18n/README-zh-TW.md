@@ -2,7 +2,7 @@
 
 [English](../../README.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | **繁體中文** | [简体中文](README-zh.md)
 
-1.0.0 修復了同步 uvx 快取探測造成的 Unity 編輯器週期性卡頓。啟動設定會快取，檔案與程序維護由單一背景工作完成；專案連線僅在首次連線或底層工作階段變更後驗證。保留多專案共用、異常復原，以及最後一個受管理的 Unity 結束後自動停止伺服器的功能。請重新整理 VPM 儲存庫，將每個參與專案的 Launcher 更新至 1.0.0，再重新開啟 Unity。仍支援 MCP for Unity 10.3.x。
+1.0.0 修復了同步 uvx 快取探測造成的 Unity 編輯器週期性卡頓。啟動設定會快取，檔案與程序維護由單一背景工作完成；專案連線僅在首次連線或底層工作階段變更後驗證。保留多專案共用、異常復原，以及最後一個受管理的 Unity 結束後自動停止伺服器的功能。請重新整理 VPM 儲存庫，將每個參與專案的 Launcher 更新至 1.0.1，再重新開啟 Unity。仍支援 MCP for Unity 10.3.x。
 
 這是搭配 [MCP for Unity](https://github.com/VRCLearn/unity-mcp) 使用的 Unity 編輯器擴充套件，可透過 VPM 或 UPM 安裝，讓本機 MCP 伺服器隨 Unity 專案自動啟動，並在多個編輯器之間持續運作。
 

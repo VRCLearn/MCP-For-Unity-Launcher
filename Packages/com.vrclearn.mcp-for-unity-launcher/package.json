@@ -1,12 +1,33 @@
 {
     "name": "com.vrclearn.mcp-for-unity-launcher",
     "displayName": "MCP for Unity Launcher",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "unity": "2021.3",
     "description": "Automatically starts and supervises a shared local MCP for Unity server across Unity editors. Keeps the server alive while any registered editor is running and recovers from unexpected server exits.",
+    "localizations": {
+        "zh-CN": {
+            "displayName": "MCP for Unity Launcher",
+            "description": "自动启动并监控多个 Unity 编辑器共用的本地 MCP for Unity 服务器。只要仍有已注册的编辑器在运行，服务器就会保持运行，异常退出时会自动重启。"
+        },
+        "zh-TW": {
+            "displayName": "MCP for Unity Launcher",
+            "description": "自動啟動並監控多個 Unity 編輯器共用的本機 MCP for Unity 伺服器。只要仍有已註冊的編輯器在執行，伺服器就會持續運作，異常結束時會自動重新啟動。"
+        },
+        "ja-JP": {
+            "displayName": "MCP for Unity Launcher",
+            "description": "複数の Unity エディターで共有するローカルの MCP for Unity サーバーを自動で起動・監視します。登録済みのエディターが起動している間はサーバーを維持し、異常終了時には再起動します。"
+        },
+        "ko-KR": {
+            "displayName": "MCP for Unity Launcher",
+            "description": "여러 Unity 에디터가 공유하는 로컬 MCP for Unity 서버를 자동으로 시작하고 모니터링합니다. 등록된 에디터가 하나라도 실행 중이면 서버를 유지하고 비정상 종료 시 다시 시작합니다."
+        }
+    },
+    "documentationUrl": "https://github.com/VRCLearn/MCP-For-Unity-Launcher#readme",
+    "licensesUrl": "https://github.com/VRCLearn/MCP-For-Unity-Launcher/blob/main/LICENSE",
     "author": {
         "name": "VRCLearn",
-        "email": "vpm@vrclearn.com"
+        "email": "vpm@vrclearn.com",
+        "url": "https://github.com/VRCLearn"
     },
     "license": "MIT",
     "vpmDependencies": {
