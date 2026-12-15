@@ -14,11 +14,17 @@
         },
         "ja-JP": {
             "description": "MCP for Unity とそのランチャーを収録しています。複数の Unity エディターで共有するサーバーを自動で起動し、停止時に復旧します。"
+        },
+        "zh-TW": {
+            "description": "收錄 MCP for Unity 及其啟動器，可為多個 Unity 編輯器自動啟動和復原共用伺服器。"
+        },
+        "ko-KR": {
+            "description": "MCP for Unity와 런처를 제공합니다. 여러 Unity 에디터에서 공유하는 서버를 자동으로 시작하고 복구합니다."
         }
     },
     "bannerUrl": "vrclearn-banner.png",
     "bannerDarkUrl": "vrclearn-banner-dark.png",
-  "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
+    "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
     "infoLink": {
         "text": "Source and documentation",
         "url": "https://github.com/VRCLearn/MCP-For-Unity-Launcher"
