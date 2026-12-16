@@ -1,8 +1,22 @@
 """Validate the stable tag and prepare release artifacts from this exact checkout."""
 import json
 import os
+import re
+from datetime import date
 
 from build_package import build, PACKAGE, ROOT
+
+
+def release_notes(version: str) -> str:
+    changelog = (PACKAGE / "CHANGELOG.md").read_text(encoding="utf-8-sig")
+    entries = re.findall(
+        r"^## \[" + re.escape(version) + r"\] - (\d{4}-\d{2}-\d{2})\n"
+        r"(.*?)(?=^## |^\[[^\]\n]+\]: |\Z)",
+        changelog, re.MULTILINE | re.DOTALL)
+    if len(entries) != 1 or not re.search(r"(?m)^(?!#)\S", entries[0][1]):
+        raise ValueError("Changelog must contain one dated, nonempty entry for the exact version.")
+    date.fromisoformat(entries[0][0])
+    return entries[0][1].strip() + "\n"
 
 
 def prepare():
@@ -14,13 +28,8 @@ def prepare():
     revision = os.environ['RELEASE_REVISION']
     url = f'https://github.com/{repository}/releases/download/{version}/{manifest["name"]}-{version}.zip'
     output = ROOT / 'dist'
+    notes = release_notes(version)
     result = build(output, url, repository=repository, revision=revision)
-    notes = f'''MCP for Unity Launcher {version}
-
-This update adds package descriptions in Simplified and Traditional Chinese, Japanese and Korean, links to documentation and the license, and updates the package contact to vpm@vrclearn.com. Launcher behavior is unchanged.
-
-Update through the [VPM repository](https://vrclearn.github.io/MCP-For-Unity-Launcher/) or follow the [installation instructions](https://github.com/VRCLearn/MCP-For-Unity-Launcher#installation).
-'''
     (output / 'release-notes.md').write_text(notes, encoding='utf-8')
     return result
 
