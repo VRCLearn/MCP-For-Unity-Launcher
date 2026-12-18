@@ -22,20 +22,26 @@
             "description": "MCP for Unity와 런처를 제공합니다. 여러 Unity 에디터에서 공유하는 서버를 자동으로 시작하고 복구합니다."
         }
     },
-    "bannerUrl": "vrclearn-banner.png",
-    "bannerDarkUrl": "vrclearn-banner-dark.png",
-    "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
+    "bannerUrl": "website/banner.png",
+    "bannerDarkUrl": "website/banner-dark.png",
+    "faviconUrl": "website/favicon.png",
     "infoLink": {
         "text": "Source and documentation",
         "url": "https://github.com/VRCLearn/MCP-For-Unity-Launcher"
     },
-    "repository": "VRCLearn/MCP-For-Unity-Launcher",
-    "packages": {
-        "com.vrclearn.mcp-for-unity-launcher": "VRCLearn/MCP-For-Unity-Launcher",
-        "com.coplaydev.unity-mcp": "VRCLearn/unity-mcp"
-    },
+    "stableOnly": true,
     "githubRepos": [
-        "VRCLearn/MCP-For-Unity-Launcher",
-        "VRCLearn/unity-mcp"
+        {
+            "repo": "VRCLearn/MCP-For-Unity-Launcher",
+            "packages": [
+                "com.vrclearn.mcp-for-unity-launcher"
+            ]
+        },
+        {
+            "repo": "VRCLearn/unity-mcp",
+            "packages": [
+                "com.coplaydev.unity-mcp"
+            ]
+        }
     ]
 }
