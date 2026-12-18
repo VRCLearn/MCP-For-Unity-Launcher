@@ -1,0 +1,25 @@
+name: Build and publish a VPM package
+
+on:
+    workflow_dispatch:
+    push:
+        tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+jobs:
+    validate:
+        permissions:
+            contents: read
+        uses: ./.github/workflows/validate.yml
+
+    package:
+        needs: validate
+        permissions:
+            contents: write
+            actions: write
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@68409d168837d1bf568a64d6b929ccae41a9f36d
+        with:
+            refresh-listing: true
+            unity-root: "Assets/MCPForUnityLauncher"
+            root-guid: "54e7f9c13b455ab6921e45a542a05f93"

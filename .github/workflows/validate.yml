@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
-        python: ['3.10', '3.12']
+        python: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,13 +37,15 @@ jobs:
         env:
           LAUNCHER_IDENTITY_PROBE: tests/identity-probe/bin/Release/net8.0/IdentityProbe.dll
         run: python -m unittest discover -s tests -v
-      - name: Build and validate release archives
-        shell: pwsh
-        env:
-          RELEASE_REPOSITORY: ${{ github.repository }}
-          RELEASE_REVISION: ${{ github.sha }}
-        run: |
-          $metadata = Get-Content -Raw Packages/com.vrclearn.mcp-for-unity-launcher/package.json | ConvertFrom-Json
-          $url = "https://github.com/$env:RELEASE_REPOSITORY/releases/download/$($metadata.version)/$($metadata.name)-$($metadata.version).zip"
-          python tools/build_package.py --output dist --download-url $url --repository $env:RELEASE_REPOSITORY --revision $env:RELEASE_REVISION
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check out the shared package builder
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: VRCLearn/VPM-Builder-Action
+          ref: 68409d168837d1bf568a64d6b929ccae41a9f36d
+          path: .builder
+          persist-credentials: false
+      - name: Verify both archives and package metadata
+        run: >-
+          python -B .builder/tools/build_package.py --repository "${{ github.repository }}"
+          --revision "${{ github.sha }}" --output dist/preview --check-listing
+          --unity-root "Assets/MCPForUnityLauncher" --root-guid "54e7f9c13b455ab6921e45a542a05f93"
