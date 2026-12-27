@@ -1,16 +1,8 @@
-# MCP for Unity Launcher
+# 시작하기
 
-[English](../../README.md) | [日本語](README-ja.md) | **한국어** | [繁體中文](README-zh-TW.md) | [简体中文](README-zh.md)
+[MCP for Unity Launcher](README.ko-KR.md) · [변경 기록](../Packages/com.vrclearn.mcp-for-unity-launcher/CHANGELOG.md)
 
-1.0.0은 동기 uvx 캐시 검사로 발생하는 Unity 에디터의 주기적인 멈춤을 수정합니다. 시작 설정을 캐시하고 파일 및 프로세스 관리는 하나의 백그라운드 작업에서 수행합니다. 프로젝트 연결은 연결 시 또는 기본 세션이 변경된 후에 검증합니다. 여러 프로젝트의 서버 공유, 자동 복구, 마지막으로 관리되는 Unity가 종료된 후 서버를 자동으로 중지하는 기능은 유지됩니다. VPM 저장소를 새로 고친 뒤 각 프로젝트의 Launcher를 1.0.1으로 업데이트하고 Unity를 다시 여세요. MCP for Unity 10.3.x를 계속 지원합니다.
-
-[MCP for Unity](https://github.com/VRCLearn/unity-mcp)를 위한 Unity 에디터 확장 패키지이며, VPM 또는 UPM으로 설치할 수 있습니다. Unity 프로젝트를 열면 로컬 서버를 자동으로 시작하고, 여러 에디터가 서버를 공유하는 동안 계속 실행되도록 유지합니다.
-
-- **자동 시작**: 프로젝트를 열면 서버를 시작하고 Unity 브리지를 연결합니다.
-- **서버 공유**: A와 B가 같은 서버를 사용할 때 A를 닫아도 B는 서버를 계속 사용할 수 있습니다.
-- **장애 복구**: 관리 대상 서버가 종료되거나 응답하지 않으면 다시 시작합니다. 감독 프로세스가 종료된 경우에도 다시 시작합니다.
-
-**이 기능이 필요한 모든 프로젝트에 Launcher를 설치하세요.** MCP for Unity만 설치된 프로젝트는 기존의 시작 및 종료 동작을 유지합니다.
+<a id="installation"></a>
 
 ## 설치
 
@@ -61,15 +53,4 @@ MCP for Unity가 설치되지 않았거나 버전이 호환되지 않으면 Laun
 
 Launcher는 로컬 HTTP 서비스를 관리합니다. 원격 HTTP 설정은 기존 관리 방식을 유지합니다. 이미 실행 중인 외부 서버는 재사용하지만 해당 프로세스의 관리 권한을 가져오지는 않습니다.
 
-0.3.0은 macOS의 네이티브 프로세스 식별과 감독 프로세스 종료 시 Linux/macOS 자식 프로세스 정리를 추가합니다. CI는 세 운영체제에서 프로세스 관리, C#/Python 식별 정보의 호환성, 배포 패키지를 검증합니다. Unity 에디터 검증 환경은 Windows와 Unity 2022.3.22f1입니다. 여러 에디터의 대화형 사용과 macOS/Linux에서의 Unity 동작은 아직 검증되지 않았습니다. 자세한 내용은 [검증 기록](../verification.md)을 확인하세요.
-
-## 다운로드 및 문서
-
-- [릴리스](https://github.com/VRCLearn/MCP-For-Unity-Launcher/releases): VPM ZIP, UnityPackage, 패키지 매니페스트를 제공합니다. VPM 사용을 권장합니다. UnityPackage를 사용할 경우 MCP for Unity를 별도로 설치해야 합니다. 한 프로젝트에서는 한 가지 배포 형식만 사용하세요.
-- [개발 및 배포](../development.md)
-- [아키텍처](../architecture.md)
-- [문제 보고](https://github.com/VRCLearn/MCP-For-Unity-Launcher/issues)
-
-## 라이선스
-
-[MIT](../../LICENSE). MCP for Unity는 별도의 종속 패키지이며 해당 기여자들이 유지 관리합니다.
+0.3.0은 macOS의 네이티브 프로세스 식별과 감독 프로세스 종료 시 Linux/macOS 자식 프로세스 정리를 추가합니다. CI는 세 운영체제에서 프로세스 관리, C#/Python 식별 정보의 호환성, 배포 패키지를 검증합니다. Unity 에디터 검증 환경은 Windows와 Unity 2022.3.22f1입니다. 여러 에디터의 대화형 사용과 macOS/Linux에서의 Unity 동작은 아직 검증되지 않았습니다. 자세한 내용은 [검증 기록](verification.md)을 확인하세요.

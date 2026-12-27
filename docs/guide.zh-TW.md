@@ -1,16 +1,8 @@
-# MCP for Unity Launcher
+# 使用指南
 
-[English](../../README.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | **繁體中文** | [简体中文](README-zh.md)
+[MCP for Unity Launcher](README.zh-TW.md) · [更新紀錄](../Packages/com.vrclearn.mcp-for-unity-launcher/CHANGELOG.md)
 
-1.0.0 修復了同步 uvx 快取探測造成的 Unity 編輯器週期性卡頓。啟動設定會快取，檔案與程序維護由單一背景工作完成；專案連線僅在首次連線或底層工作階段變更後驗證。保留多專案共用、異常復原，以及最後一個受管理的 Unity 結束後自動停止伺服器的功能。請重新整理 VPM 儲存庫，將每個參與專案的 Launcher 更新至 1.0.1，再重新開啟 Unity。仍支援 MCP for Unity 10.3.x。
-
-這是搭配 [MCP for Unity](https://github.com/VRCLearn/unity-mcp) 使用的 Unity 編輯器擴充套件，可透過 VPM 或 UPM 安裝，讓本機 MCP 伺服器隨 Unity 專案自動啟動，並在多個編輯器之間持續運作。
-
-- **自動啟動**：開啟專案後，自動啟動伺服器並連接 Unity 編輯器橋接功能。
-- **多編輯器共用**：A 和 B 使用同一個伺服器時，關閉 A 後，B 仍能繼續使用。
-- **異常復原**：受管理的伺服器結束或停止回應後會自動重新啟動；監督程序結束後也會重新啟動。
-
-**每個需要這些功能的專案都必須安裝 Launcher。** 只安裝 MCP for Unity 的專案仍沿用原本的啟動與關閉方式。
+<a id="installation"></a>
 
 ## 安裝
 
@@ -61,15 +53,4 @@
 
 Launcher 管理本機 HTTP 服務。遠端 HTTP 設定沿用原本的管理方式；現有的外部伺服器可以繼續使用，但 Launcher 不會接管其程序。
 
-0.3.0 新增 macOS 原生程序身分檢查，以及監督程序結束時的 Linux/macOS 子程序清理。CI 在三個系統上檢查程序管理、C#/Python 身分資訊相容性與發佈封裝。Unity Editor 的驗證環境是 Windows 與 Unity 2022.3.22f1；多個 Editor 的互動操作及 macOS/Linux 上的 Unity 行為尚未驗證。詳情請見[驗證記錄](../verification.md)。
-
-## 下載與文件
-
-- [版本下載](https://github.com/VRCLearn/MCP-For-Unity-Launcher/releases)：包含 VPM ZIP、UnityPackage 和套件資訊清單。建議使用 VPM；匯入 UnityPackage 時，需要另外安裝 MCP for Unity。同一個專案請只使用一種安裝格式。
-- [開發與發布](../development.md)
-- [架構](../architecture.md)
-- [回報問題](https://github.com/VRCLearn/MCP-For-Unity-Launcher/issues)
-
-## 授權條款
-
-[MIT](../../LICENSE)。MCP for Unity 是獨立的相依套件，由其貢獻者維護。
+0.3.0 新增 macOS 原生程序身分檢查，以及監督程序結束時的 Linux/macOS 子程序清理。CI 在三個系統上檢查程序管理、C#/Python 身分資訊相容性與發佈封裝。Unity Editor 的驗證環境是 Windows 與 Unity 2022.3.22f1；多個 Editor 的互動操作及 macOS/Linux 上的 Unity 行為尚未驗證。詳情請見[驗證記錄](verification.md)。

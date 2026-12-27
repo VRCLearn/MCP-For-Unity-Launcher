@@ -1,16 +1,8 @@
-# MCP for Unity Launcher
+# はじめに
 
-[English](../../README.md) | **日本語** | [한국어](README-ko.md) | [繁體中文](README-zh-TW.md) | [简体中文](README-zh.md)
+[MCP for Unity Launcher](README.ja-JP.md) · [変更履歴](../Packages/com.vrclearn.mcp-for-unity-launcher/CHANGELOG.md)
 
-1.0.0 は、同期 uvx キャッシュ検査による Unity エディターの周期的な停止を修正します。起動設定をキャッシュし、ファイルとプロセスの保守は単一のバックグラウンドタスクで実行します。プロジェクトの接続検証は接続時または基になるセッションの変更後に行います。複数プロジェクトでのサーバー共有、自動復旧、最後の管理対象 Unity 終了後のサーバー停止を維持します。VPM リポジトリを更新し、各プロジェクトの Launcher を 1.0.1 に更新して Unity を開き直してください。MCP for Unity 10.3.x に対応します。
-
-[MCP for Unity](https://github.com/VRCLearn/unity-mcp) 用の Unity エディター拡張です。VPM または UPM でインストールできます。Unity プロジェクトを開くとローカルサーバーを自動起動し、複数のエディターで共有しながら稼働を維持します。
-
-- **自動起動**：プロジェクトを開くとサーバーを起動し、Unity のブリッジを接続します。
-- **サーバーの共有**：A と B が同じサーバーを使用している場合、A を閉じても B は引き続きサーバーを利用できます。
-- **障害からの復旧**：管理対象のサーバーが終了したり応答しなくなったりすると再起動します。監視プロセスが終了した場合も再起動します。
-
-**この動作が必要なすべてのプロジェクトに Launcher をインストールしてください。** MCP for Unity のみをインストールしたプロジェクトでは、従来の起動・終了動作が維持されます。
+<a id="installation"></a>
 
 ## インストール
 
@@ -61,15 +53,4 @@ MCP for Unity が未インストールの場合やバージョンに互換性が
 
 Launcher はローカル HTTP サービスを管理します。リモート HTTP の設定は従来の管理方式を維持します。既存の外部サーバーは再利用しますが、そのプロセスの管理権限は取得しません。
 
-0.3.0 では macOS のネイティブなプロセス識別と、監視プロセス終了時の Linux/macOS の子プロセス整理を追加しました。CI は 3 つの OS でプロセス管理、C#/Python 間の識別情報、配布パッケージを検証します。Unity Editor の検証環境は Windows と Unity 2022.3.22f1 です。複数 Editor の対話操作と macOS/Linux 上の Unity の動作は未検証です。詳細は[検証記録](../verification.md)を参照してください。
-
-## ダウンロードとドキュメント
-
-- [リリース](https://github.com/VRCLearn/MCP-For-Unity-Launcher/releases)：VPM ZIP、UnityPackage、パッケージマニフェストを提供しています。VPM の使用を推奨します。UnityPackage を使用する場合は、MCP for Unity を別途インストールしてください。同じプロジェクトでは 1 種類の配布形式のみを使用してください。
-- [開発と公開](../development.md)
-- [アーキテクチャ](../architecture.md)
-- [問題の報告](https://github.com/VRCLearn/MCP-For-Unity-Launcher/issues)
-
-## ライセンス
-
-[MIT](../../LICENSE)。MCP for Unity は別の依存パッケージであり、その貢献者によって保守されています。
+0.3.0 では macOS のネイティブなプロセス識別と、監視プロセス終了時の Linux/macOS の子プロセス整理を追加しました。CI は 3 つの OS でプロセス管理、C#/Python 間の識別情報、配布パッケージを検証します。Unity Editor の検証環境は Windows と Unity 2022.3.22f1 です。複数 Editor の対話操作と macOS/Linux 上の Unity の動作は未検証です。詳細は[検証記録](verification.md)を参照してください。

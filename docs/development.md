@@ -19,7 +19,7 @@ Run from the repository root:
 ```powershell
 dotnet run --project tests/transport-probe/TransportProbe.csproj --configuration Release
 python -m unittest discover -s tests -v
-python ../VPM-Builder-Action/tools/build_package.py --repository VRCLearn/MCP-For-Unity-Launcher --output dist
+python ../VPM-Builder-Action/tools/build_package.py --repository VRCLearn/MCP-For-Unity-Launcher --package Packages/com.vrclearn.mcp-for-unity-launcher --unity-root Assets/MCPForUnityLauncher --root-guid 54e7f9c13b455ab6921e45a542a05f93 --check-listing --output dist
 ```
 
 To verify optional dependency compilation and the Launcher menu using a licensed Unity Editor, prepare a local MCP for Unity 10.3.0 package folder and run:
