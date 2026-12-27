@@ -20,8 +20,9 @@ jobs:
         permissions:
             contents: write
             actions: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@main
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@86280ba91c8036e5ce24d9c934bb9c305a662568
         with:
+            package: Packages/com.vrclearn.mcp-for-unity-launcher
             refresh-listing: true
             unity-root: "Assets/MCPForUnityLauncher"
             root-guid: "54e7f9c13b455ab6921e45a542a05f93"
