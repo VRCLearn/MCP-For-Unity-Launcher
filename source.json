@@ -29,7 +29,6 @@
         "text": "Source and documentation",
         "url": "https://github.com/VRCLearn/MCP-For-Unity-Launcher"
     },
-    "stableOnly": true,
     "githubRepos": [
         {
             "repo": "VRCLearn/MCP-For-Unity-Launcher",
