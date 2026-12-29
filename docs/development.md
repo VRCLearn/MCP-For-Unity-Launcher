@@ -43,4 +43,4 @@ The .NET lifecycle probe compiles the actual adapter with minimal upstream subst
 
 ## Releases
 
-Use Python 3.11 or newer with a sibling checkout of [VPM-Builder-Action](https://github.com/VRCLearn/VPM-Builder-Action). The embedded folder is also the local user package. Run the package workflow manually for a preview. A new matching stable version tag publishes the verified archives, manifest and checksums with the matching package changelog section. The site combines Launcher and unity-mcp through the root `source.json`.
+Use Python 3.11 or newer with a sibling checkout of [VPM-Builder-Action](https://github.com/VRCLearn/VPM-Builder-Action). The embedded folder is also the local user package. Run the package workflow manually for a preview. Push a signed tag matching the package version and dated changelog entry to publish the verified archives, manifest and checksums. A tag such as `1.2.3-beta.1` creates a GitHub prerelease and leaves Latest unchanged. Use `1.2.3` for a stable release. The site combines Launcher and unity-mcp through the root `source.json`.
